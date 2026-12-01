@@ -37,15 +37,11 @@ exclude-newer = "7 days"
 exclude-newer = "7 days"
 
 # sadr: hold at no cooldown for the packages pywrangler takes from index.pyodide.org, which has no upload dates, so a cooldown on them fails the deploy
+# List only packages without a usable PyPI wheel. `false` also admits every new PyPI release.
 # A package that the deploy starts taking from index.pyodide.org needs its own line here.
 [tool.uv.pip.exclude-newer-package]
-attrs = false
 cffi = false
 cryptography = false
-httpx = false
-jsonschema = false
-jsonschema-specifications = false
-referencing = false
 rpds-py = false
 
 [tool.pytest.ini_options]
