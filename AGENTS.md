@@ -47,6 +47,7 @@ Don't auto-merge.
 - Python 3.14, the newest Python Workers runtime. Everything in `[project].dependencies` is vendored into the Worker bundle by `pywrangler`, so keep it to what the Worker imports. Dev tools go in the `dev` group.
 - The test workflow pins setup-uv and an exact uv version. Semgrep runs in the `semgrep/semgrep` container, pinned by digest.
 - `pywrangler` runs `npx --yes wrangler`. package.json and package-lock.json pin wrangler, with `min-release-age=7` in .npmrc. Run `npm ci` first, or npx installs the newest wrangler.
+- The deploy resolves cffi, cryptography and rpds-py from https://index.pyodide.org, which has no upload dates. Exempt them from exclude-newer in `[tool.uv.pip]`.
 
 ### Deploys outside CI
 - Deployed by hand with `uv run pywrangler deploy` from a checkout of main. There is no deploy workflow.
