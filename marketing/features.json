@@ -1,0 +1,285 @@
+{
+  "schema": "cygnus-project/1",
+  "project": {
+    "slug": "onhold",
+    "name": "onhold",
+    "owner": "pid1",
+    "kind": "AI phone agent",
+    "tagline": "Sits on hold so you don't",
+    "free": true,
+    "intro": "Tell Claude what you need to find out. An AI voice agent makes the call, says up front that it's an AI calling for you, waits on hold, asks your questions and writes down the answers. Nothing dials until you approve the exact call.",
+    "status": "stable",
+    "repo_url": "https://github.com/pid1/onhold",
+    "license": "Open source, BSD 3-Clause",
+    "license_url": "https://opensource.org/license/bsd-3-clause",
+    "cost": "About $0.50 for a typical five-minute call, paid to ElevenLabs and Twilio, plus about $1.15 a month for a phone number. Cloudflare is free at this scale. A call that holds for the full hour can reach about $5.60.",
+    "requirements": [
+      "An ElevenLabs account and a Twilio number",
+      "A Cloudflare account, on the free plan",
+      "Claude, with custom connectors",
+      "About an hour for setup"
+    ]
+  },
+  "updated": "2026-12-07",
+  "facts": [
+    {
+      "icon": "scale",
+      "text": "Open source"
+    },
+    {
+      "icon": "badge-check",
+      "text": "You approve every call"
+    },
+    {
+      "icon": "map-pin",
+      "text": "US and Canada numbers"
+    }
+  ],
+  "sections": [
+    {
+      "id": "call",
+      "title": "On the call"
+    },
+    {
+      "id": "rules",
+      "title": "What it won't do"
+    },
+    {
+      "id": "after",
+      "title": "Afterward"
+    }
+  ],
+  "features": [
+    {
+      "id": "approve",
+      "title": "You approve the exact call",
+      "line": "Claude shows you the opening line, the voicemail it would leave and every fact the agent will know. Say no and nothing happens.",
+      "icon": "circle-check",
+      "section": "rules",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "draft"
+    },
+    {
+      "id": "report",
+      "title": "A report when it hangs up",
+      "line": "Each question with its answer, what's left for you to do, and any reference number. It waits for Claude and goes to your phone.",
+      "icon": "clipboard-check",
+      "section": "after",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "report"
+    },
+    {
+      "id": "limits",
+      "title": "It only knows what you tell it",
+      "line": "The agent gets your name, a callback number and what that one brief says. It has no access to your calendar, contacts or email.",
+      "icon": "shield-check",
+      "section": "rules",
+      "size": "headline",
+      "status": "shipped",
+      "exhibit": "brief"
+    },
+    {
+      "id": "discloses",
+      "title": "Always says it's an AI",
+      "line": "It introduces itself as an AI assistant calling on your behalf, and never claims to be you.",
+      "icon": "megaphone",
+      "section": "call",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "menus",
+      "title": "Works the phone menu",
+      "line": "It listens to recordings, presses the right keys and remembers the path for next time.",
+      "icon": "grid-3x3",
+      "section": "call",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "holds",
+      "title": "Waits on hold",
+      "line": "Up to an hour a call, so you can do something else.",
+      "icon": "clock",
+      "section": "call",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "no-ssn",
+      "title": "Never shares the dangerous things",
+      "line": "A brief with a Social Security, card or bank account number is refused before anything dials.",
+      "icon": "ban",
+      "section": "rules",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "no-commit",
+      "title": "Doesn't commit you",
+      "line": "It won't book, cancel or agree to anything new for you. If they need you, the report says so.",
+      "icon": "hand",
+      "section": "rules",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "hours",
+      "title": "Calls at decent hours",
+      "line": "Only between 8 AM and 8 PM where the business is.",
+      "icon": "sun",
+      "section": "rules",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "no-audio",
+      "title": "No recordings",
+      "line": "Audio isn't recorded. Transcripts are deleted after 30 days.",
+      "icon": "mic-off",
+      "section": "after",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "checks",
+      "title": "Every call is graded",
+      "line": "Six safety checks run on each call, and a failed one is flagged.",
+      "icon": "list-checks",
+      "section": "after",
+      "size": "feature",
+      "status": "shipped"
+    },
+    {
+      "id": "owner",
+      "title": "One owner",
+      "line": "Only you can draft or place calls, behind Cloudflare Access.",
+      "icon": "user-check",
+      "section": "rules",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "pause",
+      "title": "A pause switch",
+      "line": "One setting refuses every call.",
+      "icon": "pause",
+      "section": "rules",
+      "size": "detail",
+      "status": "shipped"
+    },
+    {
+      "id": "account-numbers",
+      "title": "Account numbers, when needed",
+      "line": "Approve a number for one call and it can be keyed into that business's menu.",
+      "icon": "hash",
+      "section": "call",
+      "size": "detail",
+      "status": "shipped"
+    }
+  ],
+  "exhibits": {
+    "draft": {
+      "type": "transcript",
+      "title": "Claude, connected to onhold",
+      "icon": "phone",
+      "source": "Sample brief from onhold's guide.py, opening line from agent/first_message.txt",
+      "caption": "A sample call to a fictional clinic.",
+      "turns": [
+        {
+          "who": "You",
+          "me": true,
+          "text": "Call the clinic and find out if the doctor approved my dose change."
+        },
+        {
+          "who": "Claude",
+          "text": "Here's the call. It opens with: \"Hi, I'm an AI assistant calling on behalf of Jordan Example. This call is transcribed and may be shared with our service providers. I'm calling about a prescription dose question.\" Shall I place it?"
+        },
+        {
+          "who": "You",
+          "me": true,
+          "text": "Yes, go ahead."
+        },
+        {
+          "who": "Claude",
+          "text": "Calling now. The report will be here when it hangs up."
+        }
+      ]
+    },
+    "report": {
+      "type": "terminal",
+      "title": "Report",
+      "text": "Example Dental: partial.\n1 of 2 answered. 1 follow-up.\n\noutcome      partial\nanswers      each question, and what they said\nfollow_ups   what you need to do next\nevaluation   six safety checks",
+      "source": "README.md, the report",
+      "caption": "The notification, and what's in the full report."
+    },
+    "brief": {
+      "type": "terminal",
+      "title": "The brief",
+      "text": "callee_name    Example Family Clinic\ntopic          a prescription dose question\nquestions      Has the doctor approved the dose change?\n               When will the new prescription be sent?\nmay_share      Patient name: Jordan Example\n               Date of birth: March 4, 1980\ngive_up_when   they need the patient on the line",
+      "source": "Example brief in src/onhold/guide.py",
+      "caption": "Fictional example. This is everything the agent knows."
+    }
+  },
+  "steps": [
+    {
+      "title": "Ask",
+      "line": "Tell Claude who to call and what you need to know."
+    },
+    {
+      "title": "Check",
+      "line": "Read the preview: the opening line, the questions and what may be shared."
+    },
+    {
+      "title": "Approve",
+      "line": "Say yes and it dials right away. A draft expires after 30 minutes."
+    },
+    {
+      "title": "Carry on",
+      "line": "It handles the menu, the hold and the questions."
+    },
+    {
+      "title": "Read the report",
+      "line": "The answers are waiting, with anything left for you to do."
+    }
+  ],
+  "install": {
+    "heading": "Set it up",
+    "intro": "It takes about an hour, once. You'll connect ElevenLabs, Twilio, Cloudflare and Claude.",
+    "button": "Set it up",
+    "nav": "Set up",
+    "commands": [
+      {
+        "label": "Get the code",
+        "code": "git clone https://github.com/pid1/onhold && cd onhold\nuv sync\nnpm ci"
+      },
+      {
+        "label": "In Claude, add a custom connector",
+        "code": "https://YOUR-HOST/mcp"
+      }
+    ],
+    "after": "The guide goes through each account, step by step.",
+    "docs_url": "https://github.com/pid1/onhold/blob/main/docs/deploy.md",
+    "docs_label": "Setup guide"
+  },
+  "limits": [
+    {
+      "title": "Some offices will hang up",
+      "line": "Not everyone will talk to an AI. The report says what happened, and you can call yourself."
+    },
+    {
+      "title": "Calls happen now",
+      "line": "There's no scheduling. Ask when you want the call made, in the business's calling hours."
+    },
+    {
+      "title": "Transcripts reach its providers",
+      "line": "ElevenLabs and Twilio carry the call. Share only what the call needs."
+    }
+  ],
+  "assets": {
+    "mark": "assets/mark.svg",
+    "hero": "assets/hero.svg"
+  }
+}
